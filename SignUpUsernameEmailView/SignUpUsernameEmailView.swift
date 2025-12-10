@@ -30,10 +30,6 @@ struct SignUpUsernameEmailView: View {
                     .textInputAutocapitalization(.never)
                     .textFieldStyle(.roundedBorder)
                     .padding(.bottom)
-                
-                Text("Password")
-                    .font(.system(size: 16, weight: .semibold))
-                SecureField("Password", text: $viewModel.password)
                
                     Button {
                         viewModel.validate()
@@ -53,6 +49,14 @@ struct SignUpUsernameEmailView: View {
             .navigationDestination(isPresented: $viewModel.showNextPage) {
                 SignUpPasswordView(viewModel: viewModel)
             }
+            .alert(viewModel.alertTitle, isPresented: $viewModel.showAlertInUsernameEmailView) {
+                Button("Ok") {
+                            
+                }
+            } message: {
+                Text(viewModel.alertMessage)
+            }
+
         }
     }
 }

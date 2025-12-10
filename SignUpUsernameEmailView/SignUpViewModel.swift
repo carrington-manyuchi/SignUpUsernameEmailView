@@ -15,8 +15,30 @@ class SignUpViewModel: ObservableObject {
 
     @Published var alertTitle: String = ""
     @Published var alertMessage: String = ""
-    @Published var showAlert: Bool = false
+    @Published var showAlertInUsernameEmailView: Bool = false
+    @Published var showAlertInPasswordView: Bool = false
     @Published var showNextPage: Bool = false
+    
+    func handlePasswordViewAlert() {
+        if password == confirmPassword {
+            showNextPage = false
+        } else {
+            showAlertInPasswordView = false
+        }
+    }
+    
+    func confirmSignUp() {
+        if password == confirmPassword {
+            alertTitle = "Success"
+            alertMessage = "Please check your email for the activation link."
+        } else {
+            alertTitle = "Password Mismatch!"
+            alertMessage = "Your passwords do not match."
+            password = ""
+            confirmPassword = ""
+        }
+        showAlertInPasswordView = true
+    }
     
     func validate() {
         guard validateEmail() && validateUsername() else { return }
@@ -27,7 +49,7 @@ class SignUpViewModel: ObservableObject {
         guard !username.isEmpty else {
             alertTitle = "Username Required"
             alertMessage = "Please enter a username."
-            showAlert = true
+            showAlertInUsernameEmailView = true
             return false
         }
         return true
@@ -37,7 +59,7 @@ class SignUpViewModel: ObservableObject {
         guard !email.isEmpty else {
             alertTitle = "Email Required"
             alertMessage = "Please enter an email."
-            showAlert = true
+            showAlertInUsernameEmailView = true
             return false
         }
         return true

@@ -9,11 +9,6 @@ import SwiftUI
 
 struct SignUpPasswordView: View {
     @ObservedObject var viewModel: SignUpViewModel
-    
-    
-    @State private var showAlert: Bool = false
-    @State private var alertTitle: String = ""
-    @State private var alertMessage: String = ""
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
@@ -32,7 +27,6 @@ struct SignUpPasswordView: View {
                 .font(.system(size: 16, weight: .regular))
                 .padding(.bottom)
             
-            
             Text("Password")
                 .font(.system(size: 16, weight: .semibold))
             
@@ -50,15 +44,7 @@ struct SignUpPasswordView: View {
                 .padding(.bottom)
             
             Button {
-                if viewModel.password == viewModel.confirmPassword {
-                    alertTitle = "Success"
-                    alertMessage = "Please check your email for the activation link."
-                } else {
-                    alertTitle = "Password Mismatch!"
-                    alertMessage = "Your passwords do not match."
-                    viewModel.password = ""
-                    viewModel.confirmPassword = ""
-                }
+                viewModel.confirmSignUp()
             } label: {
                 Text("Complete")
                     .foregroundStyle(.white)
@@ -71,21 +57,16 @@ struct SignUpPasswordView: View {
             .padding(.top)
         }
         .padding()
-        .alert(alertTitle, isPresented: $showAlert) {
+        .alert(viewModel.alertTitle, isPresented: $viewModel.showAlertInPasswordView) {
             Button("OK") {
-                if viewModel.password == viewModel.confirmPassword {
-                    dismiss()
-                } else {
-                    showAlert = false
-                }
+                viewModel.handlePasswordViewAlert()
             }
         } message: {
-            Text(alertMessage)
+            Text(viewModel.alertMessage)
         }
     }
 }
 
 #Preview {
-    
     SignUpPasswordView(viewModel: SignUpViewModel())
 }
