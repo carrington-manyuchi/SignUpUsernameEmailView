@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SignUpUsernameEmailView: View {
-    @StateObject private var viewModel = SignUpUsernameEmailViewModel()
+    @StateObject private var viewModel = SignUpViewModel()
     
     var body: some View {
         NavigationStack {
@@ -51,7 +51,7 @@ struct SignUpUsernameEmailView: View {
             .frame(maxWidth: .infinity)
             .padding()
             .navigationDestination(isPresented: $viewModel.showNextPage) {
-                SignUpPasswordView(username: viewModel.username, email: viewModel.email)
+                SignUpPasswordView(viewModel: viewModel)
             }
         }
     }

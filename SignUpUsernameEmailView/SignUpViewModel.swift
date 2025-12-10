@@ -7,10 +7,12 @@
 
 import SwiftUI
 
-class SignUpUsernameEmailViewModel: ObservableObject {
+class SignUpViewModel: ObservableObject {
     @Published var username: String = ""
     @Published var email: String = ""
     @Published var password: String = ""
+    @Published var confirmPassword: String = ""
+
     @Published var alertTitle: String = ""
     @Published var alertMessage: String = ""
     @Published var showAlert: Bool = false
