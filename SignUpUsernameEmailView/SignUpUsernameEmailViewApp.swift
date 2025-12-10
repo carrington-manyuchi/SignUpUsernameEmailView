@@ -11,7 +11,7 @@ import SwiftUI
 struct SignUpUsernameEmailViewApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SignUpUsernameEmailView()
         }
     }
 }
